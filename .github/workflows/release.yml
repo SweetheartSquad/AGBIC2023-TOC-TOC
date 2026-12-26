@@ -28,7 +28,7 @@ jobs:
       - run: npm run build
       - id: package-version
         uses: martinbeentjes/npm-get-version-action@v1.1.0
-      - uses: josephbmanley/butler-publish-itchio-action@v1.0.3
+      - uses: yeslayla/butler-publish-itchio-action@v1.2.0
         env:
           BUTLER_CREDENTIALS: ${{ secrets.ITCH_API_KEY }}
           CHANNEL: web
@@ -38,7 +38,7 @@ jobs:
           VERSION: ${{ steps.package-version.outputs.current-version }}
 
       - run: node ./generate-hints.js
-      - uses: josephbmanley/butler-publish-itchio-action@v1.0.3
+      - uses: yeslayla/butler-publish-itchio-action@v1.2.0
         env:
           BUTLER_CREDENTIALS: ${{ secrets.ITCH_API_KEY }}
           CHANNEL: hints
